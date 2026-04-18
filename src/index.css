@@ -1,0 +1,256 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;500;600;700&family=IM+Fell+English:ital@0;1&family=Uncial+Antiqua&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================
+   THE WIZARDING DESIGN SYSTEM
+   Parchment gold · Crimson · Deep ink · Emerald
+   All colors HSL.
+============================================ */
+
+@layer base {
+  :root {
+    /* Core surfaces */
+    --background: 36 100% 2%;          /* deep ink #0D0800 */
+    --foreground: 39 56% 87%;          /* parchment #F5E6C8 */
+
+    --card: 36 100% 3%;
+    --card-foreground: 39 56% 87%;
+
+    --popover: 36 100% 3%;
+    --popover-foreground: 39 56% 87%;
+
+    /* Primary = gold */
+    --primary: 45 49% 54%;             /* #C9A84C */
+    --primary-foreground: 36 100% 2%;
+
+    --secondary: 0 100% 27%;           /* crimson #8B0000 */
+    --secondary-foreground: 39 56% 87%;
+
+    --muted: 36 30% 12%;
+    --muted-foreground: 38 35% 67%;    /* parchment-dark #D4B483 */
+
+    --accent: 145 47% 20%;             /* emerald #1A4A2A */
+    --accent-foreground: 39 56% 87%;
+
+    --destructive: 0 100% 27%;
+    --destructive-foreground: 39 56% 87%;
+
+    --border: 45 49% 54% / 0.25;
+    --input: 45 49% 54% / 0.25;
+    --ring: 45 49% 54%;
+
+    --radius: 0.25rem;
+
+    /* Wizarding palette */
+    --gold: 45 49% 54%;                /* #C9A84C */
+    --gold-light: 41 80% 72%;          /* #F0D080 */
+    --gold-dark: 39 75% 31%;           /* #8B6914 */
+    --crimson: 0 100% 27%;             /* #8B0000 */
+    --crimson-light: 12 100% 40%;      /* #CC2200 */
+    --parchment: 39 56% 87%;           /* #F5E6C8 */
+    --parchment-dark: 35 47% 67%;      /* #D4B483 */
+    --ink: 24 100% 5%;                 /* #1A0A00 */
+    --emerald: 145 47% 20%;
+    --emerald-light: 145 47% 33%;
+    --purple-deep: 263 69% 14%;        /* #1E0B3C */
+
+    /* Gradients */
+    --gradient-gold: linear-gradient(135deg, hsl(var(--gold-dark)) 0%, hsl(var(--gold)) 30%, hsl(var(--gold-light)) 50%, hsl(var(--gold)) 70%, hsl(var(--gold-dark)) 100%);
+    --gradient-gold-radial: radial-gradient(ellipse at 50% 30%, hsl(var(--purple-deep)) 0%, hsl(var(--background)) 60%, #000 100%);
+    --gradient-section: linear-gradient(180deg, hsl(var(--background)), hsl(36 30% 4%), hsl(var(--background)));
+
+    /* Shadows */
+    --glow-gold: 0 0 20px hsl(var(--gold) / 0.5), 0 0 40px hsl(var(--gold-light) / 0.25);
+    --glow-gold-strong: 0 0 30px hsl(var(--gold)), 0 0 60px hsl(var(--gold-light) / 0.5);
+    --glow-crimson: 0 0 25px hsl(var(--crimson) / 0.6);
+
+    --sidebar-background: 36 100% 2%;
+    --sidebar-foreground: 39 56% 87%;
+    --sidebar-primary: 45 49% 54%;
+    --sidebar-primary-foreground: 36 100% 2%;
+    --sidebar-accent: 36 30% 12%;
+    --sidebar-accent-foreground: 39 56% 87%;
+    --sidebar-border: 45 49% 54% / 0.25;
+    --sidebar-ring: 45 49% 54%;
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    @apply bg-background text-foreground font-fell;
+    background: #0D0800;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  ::selection { background: hsl(var(--gold) / 0.3); color: hsl(var(--gold-light)); }
+
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: #0D0800; }
+  ::-webkit-scrollbar-thumb { background: hsl(var(--gold-dark)); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: hsl(var(--gold)); }
+}
+
+/* ============================================
+   MAGICAL UTILITIES
+============================================ */
+@layer utilities {
+  .text-gradient-gold {
+    background: var(--gradient-gold);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .bg-gradient-gold { background: var(--gradient-gold); background-size: 200% auto; }
+
+  .clip-hex {
+    clip-path: polygon(12px 0%, calc(100% - 12px) 0%, 100% 50%, calc(100% - 12px) 100%, 12px 100%, 0% 50%);
+  }
+  .clip-hex-sm {
+    clip-path: polygon(8px 0, calc(100% - 8px) 0, 100% 50%, calc(100% - 8px) 100%, 8px 100%, 0 50%);
+  }
+  .clip-hex-xs {
+    clip-path: polygon(6px 0, calc(100% - 6px) 0, 100% 50%, calc(100% - 6px) 100%, 6px 100%, 0 50%);
+  }
+  .clip-notch {
+    clip-path: polygon(0 12px, 12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%);
+  }
+  .clip-notch-lg {
+    clip-path: polygon(0 20px, 20px 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%);
+  }
+
+  .glow-gold { box-shadow: var(--glow-gold); }
+  .glow-gold-strong { box-shadow: var(--glow-gold-strong); }
+
+  .ornament-line {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, hsl(var(--gold-dark)));
+  }
+  .ornament-line-r {
+    height: 1px;
+    background: linear-gradient(90deg, hsl(var(--gold-dark)), transparent);
+  }
+
+  .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.9s ease, transform 0.9s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  .perspective-1000 { perspective: 1000px; }
+  .preserve-3d { transform-style: preserve-3d; }
+}
+
+/* ============================================
+   KEYFRAMES — magical motion
+============================================ */
+@keyframes shimmer-text {
+  0% { background-position: 0% center; }
+  100% { background-position: 200% center; }
+}
+@keyframes float-crest {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-18px) rotate(1deg); }
+}
+@keyframes glow-crest {
+  from { filter: drop-shadow(0 0 20px hsl(var(--gold))) drop-shadow(0 0 40px hsl(var(--gold) / 0.3)); }
+  to   { filter: drop-shadow(0 0 40px hsl(var(--gold-light))) drop-shadow(0 0 80px hsl(var(--gold-light) / 0.5)); }
+}
+@keyframes spell-appear {
+  from { opacity: 0; transform: translateY(20px) scale(0.95); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes btn-appear {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes float-particle {
+  0%   { opacity: 0; transform: translateY(0) scale(0); }
+  10%  { opacity: 1; }
+  90%  { opacity: 0.6; }
+  100% { opacity: 0; transform: translateY(-120vh) scale(1.5); }
+}
+@keyframes flicker {
+  from { transform: scaleX(1) scaleY(1); }
+  to   { transform: scaleX(1.2) scaleY(0.8); }
+}
+@keyframes candle-float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-8px); }
+}
+@keyframes wand-drop {
+  0%, 100% { transform: scaleY(0.5); opacity: 0.4; }
+  50%      { transform: scaleY(1); opacity: 1; }
+}
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(40px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes float-book {
+  0%   { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+  10%  { opacity: 0.18; }
+  90%  { opacity: 0.12; }
+  100% { transform: translateY(-20vh) rotate(360deg); opacity: 0; }
+}
+@keyframes bat-fly {
+  0%   { transform: translate(-10vw, 30vh) scale(0.8); opacity: 0; }
+  10%  { opacity: 0.6; }
+  50%  { transform: translate(50vw, 10vh) scale(1) rotate(-5deg); }
+  90%  { opacity: 0.4; }
+  100% { transform: translate(110vw, 40vh) scale(0.7); opacity: 0; }
+}
+@keyframes wing-flap {
+  0%, 100% { transform: scaleY(1) scaleX(1); }
+  50%      { transform: scaleY(0.4) scaleX(1.05); }
+}
+@keyframes snitch-fly {
+  0%   { transform: translate(0, 0); }
+  25%  { transform: translate(40vw, -15vh) rotate(20deg); }
+  50%  { transform: translate(80vw, 20vh) rotate(-15deg); }
+  75%  { transform: translate(30vw, 30vh) rotate(10deg); }
+  100% { transform: translate(0, 0); }
+}
+@keyframes snitch-wing {
+  0%, 100% { transform: scaleY(1) translateX(0); opacity: 0.9; }
+  50%      { transform: scaleY(0.3) translateX(-2px); opacity: 0.5; }
+}
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 15px hsl(var(--gold)), 0 0 30px hsl(var(--gold) / 0.3); }
+  50%      { box-shadow: 0 0 25px hsl(var(--gold-light)), 0 0 50px hsl(var(--gold-light) / 0.5); }
+}
+@keyframes spell-orbit {
+  from { transform: rotate(0deg) translateX(40px) rotate(0deg); }
+  to   { transform: rotate(360deg) translateX(40px) rotate(-360deg); }
+}
+@keyframes tilt-card {
+  0%, 100% { transform: rotateY(0) rotateX(0); }
+  50%      { transform: rotateY(3deg) rotateX(-2deg); }
+}
+@keyframes scroll-reveal {
+  from { opacity: 0; transform: translateX(-30px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes ember-rise {
+  0%   { transform: translateY(0) translateX(0) scale(1); opacity: 1; }
+  100% { transform: translateY(-100px) translateX(var(--drift, 10px)) scale(0); opacity: 0; }
+}
+@keyframes wiggle {
+  0%, 100% { transform: rotate(-6deg); }
+  50%      { transform: rotate(6deg); }
+}
+@keyframes scan-line {
+  0%   { transform: translateY(-10%); opacity: 0; }
+  10%  { opacity: 1; }
+  90%  { opacity: 1; }
+  100% { transform: translateY(110%); opacity: 0; }
+}
+@keyframes scan-flash {
+  0%, 100% { opacity: 0; }
+  50%      { opacity: 0.4; }
+}
